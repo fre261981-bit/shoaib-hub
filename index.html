@@ -1,110 +1,475 @@
 <!DOCTYPE html>
 <html lang="hi">
-<head>505115d99ba53fe90adc349d7c5518ae0151be95
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shoaib Hub — Personal Games, Studio & AI</title>
+  <meta name="color-scheme" content="dark" />
+  <title>Shoaib Hub — Mega Games, Cam, Calc & AI</title>
   <style>
     :root {
-      --bg: #070913;
-      --panel: #101528;
-      --panel-2: #161d36;
-      --text: #eef2ff;
-      --muted: #9aa5c4;
-      --accent: #00f5d4;
-      --accent-2: #7b61ff;
-      --accent-3: #ff4ecd;
-      --border: rgba(255, 255, 255, 0.1);
-      --danger: #ff4d6d;
-      --ok: #2ee59d;
+      --bg: #070b14;
+      --panel: #111827;
+      --panel-2: #182235;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22d3ee;
+      --accent-2: #a855f7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --border: rgba(255,255,255,0.14);
     }
-
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(34,211,238,0.25); }
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background: radial-gradient(circle at top left, rgba(123, 97, 255, 0.18), transparent 40%),
-                  radial-gradient(circle at top right, rgba(0, 245, 212, 0.14), transparent 35%),
-                  var(--bg);
+      background: var(--bg);
       color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       min-height: 100vh;
-      padding-bottom: 90px;
     }
-
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 12px; }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 9, 19, 0.82);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    .brand-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-3));
-      box-shadow: 0 0 14px var(--accent);
-    }
-
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tab-btn {
       background: var(--panel);
-      color: var(--muted);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: 0.2s;
+      border-radius: 16px;
+      padding: 12px 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 50;
     }
-
-    .tab-btn:hover {
+    .brand { font-weight: 800; font-size: 1.15rem; color: var(--accent); }
+    .nav { display: flex; flex-wrap: wrap; gap: 7px; }
+    button, .btn-link {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
       color: var(--text);
-      border-color: rgba(255, 255, 255, 0.25);
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
     }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 18px rgba(123, 97, 255, 0.35);
+    button.active, button.primary, .btn-link.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #041018;
+      border: none;
+      font-weight: 800;
     }
-
-    main {
-      max-width: 1120px;
-      margin: 22px auto;
-      padding: 0 16px;
+    .section { display: none; margin-top: 14px; }
+    .section.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
     }
-
-    .section {
-      display: none;
-      animation: fadeIn 0.25s ease;
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
     }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+    input, textarea, select {
+      width: 100%;
+      background: #090e1a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+    canvas, video {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      margin: 8px auto;
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .pad-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      gap: 8px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .ttt-board {
+      display: grid;
+      grid-template-columns: repeat(3, 76px);
+      gap: 8px;
+      justify-content: center;
+      margin: 12px 0;
+    }
+    .ttt-cell { width: 76px; height: 76px; font-size: 1.8rem; font-weight: 800; }
+    .mem-board {
+      display: grid;
+      grid-template-columns: repeat(4, 66px);
+      gap: 8px;
+      justify-content: center;
+      margin: 12px 0;
+    }
+    .mem-card { height: 66px; font-size: 1.4rem; font-weight: 800; }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 340px;
+      margin-top: 8px;
+    }
+    .calc-key { padding: 12px; font-size: 1.05rem; }
+    .ai-box {
+      max-height: 260px;
+      overflow-y: auto;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .msg { padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; font-size: 0.92rem; line-height: 1.4; }
+    .msg.user { background: rgba(34,211,238,0.16); border: 1px solid rgba(34,211,238,0.35); }
+    .msg.ai { background: rgba(168,85,247,0.16); border: 1px solid rgba(168,85,247,0.35); }
+    .fab-ai {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 60;
+      border-radius: 999px;
+      padding: 13px 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    }
+    ul { padding-left: 18px; margin: 8px 0 0; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">⚡ Shoaib Hub</div>
+      <nav class="nav">
+        <button type="button" data-tab="home" class="active">Home</button>
+        <button type="button" data-tab="games">Games (6)</button>
+        <button type="button" data-tab="cam">Cam</button>
+        <button type="button" data-tab="calc">Calc</button>
+        <button type="button" data-tab="sites">Websites</button>
+        <button type="button" data-tab="studio">Studio</button>
+        <button type="button" data-tab="ai">AI</button>
+      </nav>
+    </header>
 
-    .se
+    <!-- HOME -->
+    <section id="tab-home" class="section active">
+      <div class="card">
+        <h3>स्वागत है, <span id="heroName">Shoaib</span>!</h3>
+        <p>ऊपर किसी भी बटन (Games, Cam, Calc, Websites, Studio, AI) पर दबाएं—सब एक ही जगह तैयार है।</p>
+        <input id="nameInput" type="text" placeholder="अपना नाम लिखें" value="Shoaib" />
+        <button type="button" class="primary" id="saveNameBtn">नाम सेव करें</button>
+        <span id="nameStatus" style="margin-left:8px;color:var(--ok);font-size:0.9rem;"></span>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>6 गेम्स तैयार</h3>
+          <p>Snake, Tic-Tac-Toe, Reflex, Number Guess, Memory Flip और Bubble Pop।</p>
+          <button type="button" class="primary" id="goGamesBtn">Games खोलें</button>
+        </div>
+        <div class="card">
+          <h3>Camera & Calculator</h3>
+          <p>लाइव कैमरा देखें या बटन दबाकर तेज़ हिसाब करें।</p>
+          <button type="button" id="goCamBtn">Cam खोलें</button>
+          <button type="button" id="goCalcBtn">Calc खोलें</button>
+        </div>
+        <div class="card">
+          <h3>Smart AI</h3>
+          <p>जो भी पूछें या सर्च करें, तुरंत जवाब और सर्च लिंक पाएं।</p>
+          <button type="button" class="primary" id="goAiBtn">AI खोलें</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="tab-games" class="section">
+      <div class="nav">
+        <button type="button" data-game="snake" class="active">Snake</button>
+        <button type="button" data-game="ttt">Tic-Tac-Toe</button>
+        <button type="button" data-game="reflex">Reflex</button>
+        <button type="button" data-game="guess">Guess</button>
+        <button type="button" data-game="memory">Memory</button>
+        <button type="button" data-game="bubble">Bubble Pop</button>
+      </div>
+
+      <div id="game-snake" class="card" style="margin-top:12px;text-align:center;">
+        <h3>Neon Snake</h3>
+        <p>स्कोर: <strong id="snakeScore">0</strong> | बेस्ट: <strong id="snakeBest">0</strong></p>
+        <canvas id="snakeCanvas" width="320" height="320"></canvas>
+        <div class="pad-controls">
+          <div></div>
+          <button type="button" data-dir="UP">▲</button>
+          <div></div>
+          <button type="button" data-dir="LEFT">◀</button>
+          <button type="button" id="snakeRestart">↻</button>
+          <button type="button" data-dir="RIGHT">▶</button>
+          <div></div>
+          <button type="button" data-dir="DOWN">▼</button>
+          <div></div>
+        </div>
+      </div>
+
+      <div id="game-ttt" class="card" style="display:none;margin-top:12px;text-align:center;">
+        <h3>Tic-Tac-Toe (आप X, फ़ोन O)</h3>
+        <p id="tttStatus">आपकी बारी (X)</p>
+        <div class="ttt-board" id="tttBoard"></div>
+        <button type="button" class="primary" id="tttReset">नया गेम</button>
+      </div>
+
+      <div id="game-reflex" class="card" style="display:none;margin-top:12px;text-align:center;">
+        <h3>Cyber Reflex</h3>
+        <p id="reflexInfo">Start दबाएं, और हरा दिखते ही तुरंत Tap करें!</p>
+        <button type="button" class="primary" id="reflexBtn" style="padding:18px 24px;font-size:1.05rem;">Start Reflex</button>
+      </div>
+
+      <div id="game-guess" class="card" style="display:none;margin-top:12px;text-align:center;">
+        <h3>Number Guess (1 से 50)</h3>
+        <p id="guessMsg">1 से 50 के बीच का नंबर सोचें और अनुमान लगाएं।</p>
+        <input id="guessInput" type="number" min="1" max="50" placeholder="1 से 50 के बीच नंबर लिखें" style="max-width:260px;margin:0 auto 8px;" />
+        <br />
+        <button type="button" class="primary" id="guessCheck">जांचें</button>
+        <button type="button" id="guessNew">नया नंबर</button>
+      </div>
+
+      <div id="game-memory" class="card" style="display:none;margin-top:12px;text-align:center;">
+        <h3>Memory Flip</h3>
+        <p id="memoryStatus">एक जैसी जोड़ी (pair) मिलाएं!</p>
+        <div class="mem-board" id="memBoard"></div>
+        <button type="button" class="primary" id="memReset">फिर से खेलें</button>
+      </div>
+
+      <div id="game-bubble" class="card" style="display:none;margin-top:12px;text-align:center;">
+        <h3>Bubble Pop (30 सेकंड)</h3>
+        <p>पॉप स्कोर: <strong id="bubbleScore">0</strong> | समय: <strong id="bubbleTime">30</strong>s</p>
+        <canvas id="bubbleCanvas" width="320" height="240"></canvas>
+        <button type="button" class="primary" id="bubbleStart">गेम शुरू करें</button>
+      </div>
+    </section>
+
+    <!-- CAM -->
+    <section id="tab-cam" class="section">
+      <div class="card" style="text-align:center;">
+        <h3>Live Camera</h3>
+        <p id="camStatus">कैमरा चालू करने के लिए नीचे Start Cam दबाएं।</p>
+        <video id="camVideo" autoplay playsinline muted style="display:none;"></video>
+        <canvas id="camSnap" width="320" height="240" style="display:none;"></canvas>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="primary" id="startCamBtn">Start Cam</button>
+          <button type="button" id="switchCamBtn">Front/Back</button>
+          <button type="button" id="snapBtn">फ़ोटो खींचें</button>
+          <button type="button" id="stopCamBtn">बंद करें</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALC -->
+    <section id="tab-calc" class="section">
+      <div class="card">
+        <h3>Calculator</h3>
+        <input id="calcDisplay" type="text" readonly value="0" style="font-size:1.4rem;font-weight:800;text-align:right;" />
+        <div class="calc-grid" id="calcKeys">
+          <button type="button" class="calc-key" data-k="C">C</button>
+          <button type="button" class="calc-key" data-k="(">(</button>
+          <button type="button" class="calc-key" data-k=")">)</button>
+          <button type="button" class="calc-key" data-k="/">÷</button>
+          <button type="button" class="calc-key" data-k="7">7</button>
+          <button type="button" class="calc-key" data-k="8">8</button>
+          <button type="button" class="calc-key" data-k="9">9</button>
+          <button type="button" class="calc-key" data-k="*">×</button>
+          <button type="button" class="calc-key" data-k="4">4</button>
+          <button type="button" class="calc-key" data-k="5">5</button>
+          <button type="button" class="calc-key" data-k="6">6</button>
+          <button type="button" class="calc-key" data-k="-">−</button>
+          <button type="button" class="calc-key" data-k="1">1</button>
+          <button type="button" class="calc-key" data-k="2">2</button>
+          <button type="button" class="calc-key" data-k="3">3</button>
+          <button type="button" class="calc-key" data-k="+">+</button>
+          <button type="button" class="calc-key" data-k="0">0</button>
+          <button type="button" class="calc-key" data-k=".">.</button>
+          <button type="button" class="calc-key" data-k="BS">⌫</button>
+          <button type="button" class="calc-key primary" data-k="=">=</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEBSITES -->
+    <section id="tab-sites" class="section">
+      <div class="grid">
+        <div class="card">
+          <h3>YouTube</h3>
+          <p>वीडियो, शॉर्ट्स और क्रिएटर कंटेंट देखें।</p>
+          <a class="btn-link primary" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube खोलें</a>
+        </div>
+        <div class="card">
+          <h3>Poki Games</h3>
+          <p>ब्राउज़र में सीधे खेलने वाले कई मज़ेदार गेम्स।</p>
+          <a class="btn-link primary" href="https://poki.com" target="_blank" rel="noopener">Poki खोलें</a>
+        </div>
+        <div class="card">
+          <h3>Google</h3>
+          <p>इंटरनेट पर कुछ भी सर्च करें।</p>
+          <a class="btn-link primary" href="https://www.google.com" target="_blank" rel="noopener">Google खोलें</a>
+        </div>
+        <div class="card">
+          <h3>Wikipedia</h3>
+          <p>किसी भी विषय या कहानी की जानकारी पढ़ें।</p>
+          <a class="btn-link" href="https://hi.wikipedia.org" target="_blank" rel="noopener">Wikipedia खोलें</a>
+        </div>
+        <div class="card">
+          <h3>GitHub & Vercel</h3>
+          <p>अपना कोड और लाइव वेबसाइट मैनेज करें।</p>
+          <a class="btn-link" href="https://github.com/fre261981-bit/shoaib-hub" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn-link" href="https://vercel.com/dashboard" target="_blank" rel="noopener">Vercel</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO -->
+    <section id="tab-studio" class="section">
+      <div class="grid">
+        <div class="card">
+          <h3>Notes Pad</h3>
+          <textarea id="notesArea" rows="5" placeholder="यहाँ आइडिया या नोट्स लिखें..."></textarea>
+          <button type="button" class="primary" id="saveNoteBtn">नोट सेव करें</button>
+          <span id="noteMsg" style="margin-left:8px;color:var(--ok);font-size:0.9rem;"></span>
+        </div>
+
+        <div class="card">
+          <h3>Task Manager</h3>
+          <input id="taskInput" type="text" placeholder="नया काम लिखें..." />
+          <button type="button" class="primary" id="addTaskBtn">Task जोड़ें</button>
+          <ul id="taskList"></ul>
+        </div>
+
+        <div class="card">
+          <h3>Neon Sketchpad</h3>
+          <canvas id="drawCanvas" width="280" height="180"></canvas>
+          <button type="button" id="clearDrawBtn">साफ़ करें</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section id="tab-ai" class="section">
+      <div class="card">
+        <h3>AI Search & Assistant</h3>
+        <p>जो भी लिखेंगे, AI तुरंत जवाब देगा और Google / YouTube सर्च का सीधा बटन भी देगा।</p>
+        <div id="aiBox" class="ai-box">
+          <div class="msg ai">नमस्ते! जो भी पूछना या खोजना है नीचे लिखें।</div>
+        </div>
+        <div id="aiSearchLinks" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;"></div>
+        <input id="aiInput" type="text" placeholder="यहाँ कुछ भी लिखें या सर्च करें..." />
+        <button type="button" class="primary" id="aiSendBtn">पूछें / सर्च करें</button>
+      </div>
+    </section>
+  </div>
+
+  <button type="button" class="primary fab-ai" id="fabAiBtn">✨ AI</button>
+
+  <script>
+    // Navigation
+    const tabBtns = document.querySelectorAll('nav button[data-tab]');
+    const sections = document.querySelectorAll('.section');
+    function openTab(tabName) {
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      sections.forEach(s => s.classList.toggle('active', s.id === 'tab-' + tabName));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabBtns.forEach(btn => btn.addEventListener('click', () => openTab(btn.dataset.tab)));
+    document.getElementById('goGamesBtn').addEventListener('click', () => openTab('games'));
+    document.getElementById('goCamBtn').addEventListener('click', () => openTab('cam'));
+    document.getElementById('goCalcBtn').addEventListener('click', () => openTab('calc'));
+    document.getElementById('goAiBtn').addEventListener('click', () => openTab('ai'));
+    document.getElementById('fabAiBtn').addEventListener('click', () => openTab('ai'));
+
+    // Name
+    const savedName = localStorage.getItem('shoaib_name') || 'Shoaib';
+    document.getElementById('heroName').textContent = savedName;
+    document.getElementById('nameInput').value = savedName;
+    document.getElementById('saveNameBtn').addEventListener('click', () => {
+      const val = document.getElementById('nameInput').value.trim() || 'Shoaib';
+      localStorage.setItem('shoaib_name', val);
+      document.getElementById('heroName').textContent = val;
+      document.getElementById('nameStatus').textContent = 'सेव हो गया!';
+      setTimeout(() => { document.getElementById('nameStatus').textContent = ''; }, 1500);
+    });
+
+    // Game switcher
+    const gameBtns = document.querySelectorAll('[data-game]');
+    gameBtns.forEach(gb => {
+      gb.addEventListener('click', () => {
+        gameBtns.forEach(x => x.classList.toggle('active', x === gb));
+        ['snake', 'ttt', 'reflex', 'guess', 'memory', 'bubble'].forEach(g => {
+          document.getElementById('game-' + g).style.display = (g === gb.dataset.game) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // 1. Snake
+    const canvas = document.getElementById('snakeCanvas');
+    const ctx = canvas.getContext('2d');
+    const gridSize = 16, cells = canvas.width / gridSize;
+    let snake, food, dir, nextDir, score, best = Number(localStorage.getItem('shoaib_best') || 0);
+    document.getElementById('snakeBest').textContent = best;
+    function resetSnake() {
+      snake = [{ x: 10, y: 10 }];
+      dir = nextDir = { x: 1, y: 0 };
+      score = 0;
+      document.getElementById('snakeScore').textContent = score;
+      food = { x: Math.floor(Math.random() * cells), y: Math.floor(Math.random() * cells) };
+    }
+    function setDir(d) {
+      if (d === 'UP' && dir.y !== 1) nextDir = { x: 0, y: -1 };
+      if (d === 'DOWN' && dir.y !== -1) nextDir = { x: 0, y: 1 };
+      if (d === 'LEFT' && dir.x !== 1) nextDir = { x: -1, y: 0 };
+      if (d === 'RIGHT' && dir.x !== -1) nextDir = { x: 1, y: 0 };
+    }
+    document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => setDir(b.dataset.dir)));
+    document.getElementById('snakeRestart').addEventListener('click', resetSnake);
+    resetSnake();
+    setInterval(() => {
+      dir = nextDir;
+      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+      if (head.x < 0 || head.y < 0 || head.x >= cells || head.y >= cells || snake.some(p => p.x === head.x && p.y === head.y)) {
+        resetSnake(); return;
+      }
+      snake.unshift(head);
+      if (head.x === food.x && head.y === food.y) {
+        score++;
+        document.getElementById('snakeScore').textContent = score;
+        if (score > best) { best = score; localStorage.setItem('shoaib_best', best); document.getElementById('snakeBest').textContent = best; }
+        food = { x: Math.floor(Math.random() * cells), y: Math.floor(Math.random() * cells) };
+      } else snake.pop();
+      ctx.fillStyle = '#050811'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#f43f5e'; ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 2, gridSize - 2);
+      ctx.fillStyle = '#22d3ee'; snake.forEach(p => ctx.fillRect(p.x * gridSize, p.y * gridSize, gridSize - 2, gridSize - 2));
+    }, 140);
+
+    // 2. Tic-Tac-Toe
+    const boardEl = document.getElementById('tttBoard'), statusEl = document.getElementById('tttStatus');
+    let tttCells, gameOver;
+    const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    function checkWinner(b) {
+      for (const [a,c,d] of wins) if (b[a] && b[a
